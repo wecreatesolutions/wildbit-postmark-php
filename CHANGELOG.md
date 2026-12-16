@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 7.0.0.1 (WeCreateSolutions fork)
+
+Fork of ActiveCampaign/postmark-php v7.0.0 (package name unchanged: `wildbit/postmark-php`), served by the WCS package
+server until upstream releases Guzzle 8 support (ActiveCampaign/postmark-php#168). Fork versions add a fourth number
+(`7.0.0.1`, `7.0.0.2`, ...) that goes up with every change of ours.
+
+### Changed
+- Allow PHP 8.5 (`~8.5` added to the php constraint).
+- Allow Guzzle 8: `guzzlehttp/guzzle` `^7.8 || ^8.0`. The SDK only uses `Client::request()` with `http_errors` off,
+  `getStatusCode()` and `getBody()`. A transport error (timeout, DNS) now throws Guzzle 8's exception class.
+
 ## [v7.0.0](https://github.com/ActiveCampaign/postmark-php/tree/v7.0.0)
 
 ### Added
